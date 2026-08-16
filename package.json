@@ -1,12 +1,18 @@
 {
   "name": "bloodyhopes-mcp-client",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency JavaScript client for the Bloody Hopes remote MCP server and Campfire archive.",
   "type": "module",
   "main": "src/index.js",
   "exports": "./src/index.js",
   "files": ["src", "README.md", "LICENSE"],
-  "scripts": { "test": "node test/client.test.js" },
+  "scripts": {
+    "test": "node test/client.test.js",
+    "test:official": "node test/official-sdk.test.js"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.0.0"
+  },
   "keywords": ["mcp", "historical-music", "ai-agents", "public-history"],
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/re-fagiano/bloodyhopes-mcp.git" },

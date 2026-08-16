@@ -30,10 +30,13 @@ Remote endpoint: `https://bloodyhopes.com/mcp`
 Manifest: `https://bloodyhopes.com/mcp-server.json`  
 Protocol: `https://bloodyhopes.com/agent-protocol.json`
 
+The client speaks the stateless MCP `2026-07-28` protocol and sends the required per-request metadata plus HTTP routing headers. The server also accepts the legacy `2025-11-25` initialization flow for older MCP hosts.
+
 ## Development
 
 ```sh
 npm test
+npm run test:official
 ```
 
-The package has no runtime dependencies. MIT licensed.
+`test:official` connects to the production endpoint with the official MCP TypeScript client, verifies modern protocol negotiation, lists all six tools, and calls the read-only `read_song` tool. The package has no runtime dependencies; the official SDK is used only for development verification. MIT licensed.
